@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "wouter";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,11 +17,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isHomePage = location === '/';
+
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsOpen(false);
+    if (isHomePage) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        setIsOpen(false);
+      }
+    } else {
+      // Navigate to home page with hash for section
+      window.location.href = `/#${sectionId}`;
     }
   };
 
@@ -29,12 +38,12 @@ export default function Navbar() {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center space-x-3" data-testid="navbar-logo">
+          <Link to="/" className="flex items-center space-x-3" data-testid="navbar-logo">
             <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-sm">🍓</span>
             </div>
             <span className="text-xl font-bold text-secondary">Strawberry Studios</span>
-          </div>
+          </Link>
           
           <div className="hidden md:flex space-x-8">
             <button 
@@ -72,6 +81,13 @@ export default function Navbar() {
             >
               Contact
             </button>
+            <Link
+              to="/blog"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="nav-blog"
+            >
+              Blog
+            </Link>
           </div>
           
           <div className="md:hidden">
@@ -125,6 +141,14 @@ export default function Navbar() {
               >
                 Contact
               </button>
+              <Link
+                to="/blog"
+                className="block px-3 py-2 text-muted-foreground hover:text-foreground"
+                data-testid="mobile-nav-blog"
+                onClick={() => setIsOpen(false)}
+              >
+                Blog
+              </Link>
             </div>
           </div>
         )}

@@ -106,13 +106,20 @@ export const insertTestimonialSchema = createInsertSchema(testimonials).pick({
   featured: z.boolean().default(false),
 });
 
+// Partial schemas for update operations
+export const updateBlogPostSchema = insertBlogPostSchema.partial();
+export const updateTestimonialSchema = insertTestimonialSchema.partial();
+
+// Type exports
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
 export type ContactMessage = typeof contactMessages.$inferSelect;
 export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
 export type BlogPost = typeof blogPosts.$inferSelect;
+export type UpdateBlogPost = z.infer<typeof updateBlogPostSchema>;
 export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSubscriptionSchema>;
 export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
 export type Testimonial = typeof testimonials.$inferSelect;
+export type UpdateTestimonial = z.infer<typeof updateTestimonialSchema>;
